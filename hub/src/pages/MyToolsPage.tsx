@@ -6,7 +6,7 @@ import { ToolGrid } from '@/components/ToolGrid';
 
 export function MyToolsPage() {
   const navigate = useNavigate();
-  const { tools, loading, error } = useTools();
+  const { tools, loading, error, categories } = useTools();
   const { savedIds, toggleSave, clearAll } = useFavorites();
 
   const myTools = useMemo(() => {
@@ -32,7 +32,8 @@ export function MyToolsPage() {
         {/* Header */}
         <div className="my-tools-page__header animate-fade-in-up">
           <div>
-            <h1>⭐ 我的工具</h1>
+            <p className="eyebrow">MY WORKSPACE / SAVED</p>
+            <h1>我的工具</h1>
             <p className="text-muted">
               你收藏的工具会在这里显示，方便快速访问
             </p>
@@ -69,6 +70,7 @@ export function MyToolsPage() {
             </p>
             <div className="animate-fade-in-up stagger-2">
               <ToolGrid
+                categories={categories}
                 tools={myTools}
                 loading={loading}
                 error={error}

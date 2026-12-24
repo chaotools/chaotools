@@ -1,6 +1,7 @@
 import { memo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { Tool } from '@chaotools/types';
+import { HubIcon } from './HubIcon';
 import { rememberRecentTool } from '@/hooks/useRecentTools';
 
 interface ServiceRowProps {
@@ -30,11 +31,11 @@ export const ServiceRow = memo<ServiceRowProps>(function ServiceRow({ tool, isSa
       </button>
       <span className="service-row__provider">{tool.tags.find((tag) => tag !== 'AI') || '外部服务'}</span>
       {onToggleSave && (
-        <button className={`service-row__save ${isSaved ? 'is-active' : ''}`} onClick={() => onToggleSave(tool.id)}>
-          {isSaved ? '已收藏' : '收藏'}
+        <button className={`service-row__save ${isSaved ? 'is-active' : ''}`} onClick={() => onToggleSave(tool.id)} aria-label={isSaved ? `取消收藏 ${tool.name}` : `收藏 ${tool.name}`} aria-pressed={isSaved}>
+          <HubIcon name="bookmark" width={17} height={17}/><span>{isSaved ? '已收藏' : '收藏'}</span>
         </button>
       )}
-      <button className="service-row__open" onClick={open}>打开</button>
+      <button className="service-row__open" onClick={open}>打开 <HubIcon name="arrow" width={15} height={15}/></button>
     </article>
   );
 });
