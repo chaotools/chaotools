@@ -8,7 +8,7 @@ export function Footer() {
       <div className="container footer__inner">
         <div className="footer__brand">
           <Link to="/" className="footer__logo">
-            <img className="footer__logo-icon" src="/ct-icon.png" alt="" aria-hidden="true" />
+            <img className="footer__logo-icon" src="/favicon.svg" alt="" aria-hidden="true" />
             <span>Chaotools</span>
           </Link>
           <p className="footer__tagline">开发、媒体和日常小工具，打开即用。</p>

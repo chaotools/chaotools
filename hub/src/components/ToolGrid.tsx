@@ -1,9 +1,10 @@
 import { memo } from 'react';
 import { ToolCard } from './ToolCard';
-import type { Tool } from '@chaotools/types';
+import type { Tool, Category } from '@chaotools/types';
 
 interface ToolGridProps {
   tools: Tool[];
+  categories?: Category[];
   loading?: boolean;
   error?: string | null;
   savedTools?: string[];
@@ -13,6 +14,7 @@ interface ToolGridProps {
 
 export const ToolGrid = memo<ToolGridProps>(function ToolGrid({
   tools,
+  categories = [],
   loading = false,
   error = null,
   savedTools = [],
@@ -60,6 +62,7 @@ export const ToolGrid = memo<ToolGridProps>(function ToolGrid({
         <ToolCard
           key={tool.id}
           tool={tool}
+          categoryName={categories.find((category) => category.id === tool.categories[0])?.name}
           index={index}
           isSaved={savedTools.includes(tool.id)}
           onToggleSave={onToggleSave}

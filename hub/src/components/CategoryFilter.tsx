@@ -1,4 +1,5 @@
 import { memo, useCallback } from 'react';
+import { HubIcon, categoryIcon } from './HubIcon';
 import type { Category } from '@chaotools/types';
 
 interface CategoryFilterProps {
@@ -22,7 +23,7 @@ export const CategoryFilter = memo<CategoryFilterProps>(function CategoryFilter(
         role="radio"
         aria-checked={activeCategory === null}
       >
-        全部
+        <HubIcon name="grid" width={16} height={16}/> 全部
       </button>
       {categories.map((category) => (
         <button
@@ -33,7 +34,7 @@ export const CategoryFilter = memo<CategoryFilterProps>(function CategoryFilter(
           role="radio"
           aria-checked={activeCategory === category.id}
         >
-          {category.name}
+          <HubIcon name={categoryIcon(category.id)} width={16} height={16}/> {category.name}
         </button>
       ))}
     </div>

@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect, type FormEvent } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { HubIcon } from '@/components/HubIcon';
 import { useAuth } from '@/context/AuthContext';
 import { api, type Captcha } from '@/api/client';
 
@@ -73,7 +74,7 @@ export function RegisterPage() {
     <div className="auth-page">
       <div className="container section">
         <div className="card p-8 narrow-card animate-fade-in-up">
-          <div className="auth-page__icon">📝</div>
+          <div className="auth-page__icon"><HubIcon name="user" width={30} height={30}/></div>
           <h1 className="auth-page__title">注册账号</h1>
           <p className="text-muted auth-page__subtitle">
             创建账号后即可跨设备同步收藏

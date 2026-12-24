@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, useCallback } from 'react';
+import { useMemo, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTools } from '@/hooks/useTools';
 import { useDebounce } from '@/hooks/useDebounce';
@@ -11,20 +11,16 @@ import { CategoryFilter } from '@/components/CategoryFilter';
 export function ExplorePage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { tools, loading, error, categories } = useTools();
-  const [search, setSearch] = useState(() => searchParams.get('q') || '');
+  const search = searchParams.get('q') || '';
   const debouncedSearch = useDebounce(search, 250);
   const { savedIds, toggleSave } = useFavorites();
   const activeCategory = searchParams.get('category');
 
-  useEffect(() => {
-    const current = searchParams.get('q') || '';
-    const nextQuery = search.trim() ? debouncedSearch.trim() : '';
-    if (current !== nextQuery) {
-      const next = new URLSearchParams(searchParams);
-      if (nextQuery) next.set('q', nextQuery); else next.delete('q');
-      setSearchParams(next, { replace: true });
-    }
-  }, [search, debouncedSearch, searchParams, setSearchParams]);
+  const setSearch = useCallback((query: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (query) next.set('q', query); else next.delete('q');
+    setSearchParams(next, { replace: true });
+  }, [searchParams, setSearchParams]);
 
   const setCategory = useCallback((categoryId: string | null) => {
     const next = new URLSearchParams(searchParams);
@@ -45,7 +41,6 @@ export function ExplorePage() {
   const hasResults = filteredTools.length > 0;
 
   const clearFilters = () => {
-    setSearch('');
     setSearchParams({});
   };
 
@@ -54,19 +49,19 @@ export function ExplorePage() {
       <div className="container section">
         <div className="explore-page__header">
           <p className="eyebrow">LIBRARY / {activeCat?.name || 'ALL TOOLS'}</p>
-          <h1>探索工具</h1>
-          <p className="text-muted">搜索一个功能，马上开始。</p>
+          <h1>{activeCat?.name || '探索工具'}</h1>
+          <p className="text-muted">{activeCat?.description || '从开发、AI 到生活，按需求找到适合你的工具。'}</p>
         </div>
         <div className="explore-page__controls">
           <SearchBar value={search} onChange={setSearch} autoFocus={Boolean(searchParams.get('focus'))} placeholder="搜索工具名称、功能或标签" />
           <CategoryFilter categories={categories} activeCategory={activeCategory} onChange={setCategory} />
         </div>
-        {!loading && <p className="explore-page__count text-muted">共找到 <strong>{filteredTools.length}</strong> 个工具</p>}
+        {!loading && <p className="explore-page__count text-muted" role="status">共找到 <strong>{filteredTools.length}</strong> 个工具</p>}
         {loading || error || !hasResults ? (
-          <ToolGrid tools={filteredTools} loading={loading} error={error} savedTools={savedIds} onToggleSave={toggleSave} emptyMessage={debouncedSearch ? `没有找到匹配“${debouncedSearch}”的工具` : '该分类下暂无工具'} />
+          <ToolGrid categories={categories} tools={filteredTools} loading={loading} error={error} savedTools={savedIds} onToggleSave={toggleSave} emptyMessage={debouncedSearch ? `没有找到匹配“${debouncedSearch}”的工具` : '该分类下暂无工具'} />
         ) : (
           <>
-            {regularTools.length > 0 && <div className="explore-page__grid"><ToolGrid tools={regularTools} savedTools={savedIds} onToggleSave={toggleSave} /></div>}
+            {regularTools.length > 0 && <div className="explore-page__grid"><ToolGrid categories={categories} tools={regularTools} savedTools={savedIds} onToggleSave={toggleSave} /></div>}
             {aiTools.length > 0 && (
               <section className="explore-services">
                 <div className="home-section__header"><div><p className="eyebrow">SERVICES</p><h2>AI 服务</h2></div></div>
